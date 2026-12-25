@@ -2,6 +2,7 @@
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mein Zykluskalender</title>
+<meta name="theme-color" content="#0d0d0d">
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
@@ -22,7 +23,10 @@ button{min-height:44px;border:1.5px solid var(--line);background:var(--bg);borde
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 input:not([type=checkbox]),select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 12px;font-size:16px}
 input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--men)}
-label{display:grid;gap:4px;font-weight:600;font-size:15px}label.ck{display:flex;gap:10px;align-items:center;min-height:44px}
+/* iPhone: Datumsfelder haben sonst eine feste Breite und ragen aus dem Bild */
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;max-width:100%;text-align:left}input::-webkit-date-and-time-value{text-align:left;min-height:1.5em}
+html{background:#0d0d0d;overflow-x:clip}
+label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-weight:600;font-size:15px}label.ck{display:flex;gap:10px;align-items:center;min-height:44px}
 .solid{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
 a{color:inherit}.soft{color:var(--soft);font-size:15px}
 #hero{background:light-dark(#0d0d0d,#1b1b1b);color:#fff}
@@ -81,7 +85,7 @@ details{border-top:1.5px solid var(--line)}summary{cursor:pointer;padding:14px 0
 
 <section id="start" class="band" hidden style="background:light-dark(#0d0d0d,#1b1b1b);color:#fff;min-height:100svh">
  <h1 style="font-size:clamp(34px,6vw,50px)">Wann begann deine letzte Periode?</h1>
- <p style="margin-top:12px;max-width:58ch">Damit berechnet der Kalender deine aktuelle Phase. Ältere Perioden kannst du danach nachtragen, jede macht die Prognose genauer.</p>
+ <p style="margin-top:12px;max-width:58ch">Damit berechnet der Kalender deine aktuelle Phase. Ältere Perioden kannst du danach nachtragen, jede macht die Prognose genauer. Tippe auf ein weißes Feld, um das Datum auszuwählen.</p>
  <form id="sf" style="--line:#ffffff80">
   <label for="s1">Erster Tag<input type="date" id="s1" required style="color:var(--ink)"></label>
   <label for="s2">Letzter Tag (leer, wenn sie noch läuft)<input type="date" id="s2" style="color:var(--ink)"></label>
