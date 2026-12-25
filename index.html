@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mein Zykluskalender</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Zyklus">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0d0d);--ink:light-dark(#0d0d0d,#f5f5f5);--soft:light-dark(#595959,#b0b0b0);--line:light-dark(#d4d4d4,#404040);--pane:light-dark(#f4f4f4,#1b1b1b);--mix:42%;
+--men:#9a3f26;--fol:#6c6b3a;--ovu:#d6a03f;--lutE:#b98f6b;--lutS:#5e4132;--non:#707070}
+@media(prefers-color-scheme:dark){:root{--mix:62%}}
+:root[data-theme=light]{color-scheme:light;--mix:42%}:root[data-theme=dark]{color-scheme:dark;--mix:62%}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:system-ui,-apple-system,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:28px}h3{font-size:20px}p{margin:0}[hidden]{display:none!important}
+.p-men{--c:var(--men);--on:#fff}.p-fol{--c:var(--fol);--on:#fff}.p-ovu{--c:var(--ovu);--on:#0d0d0d}.p-lutE{--c:var(--lutE);--on:#0d0d0d}.p-lutS{--c:var(--lutS);--on:#fff}.p-non{--c:var(--non);--on:#fff}
+.band{padding:clamp(24px,4vw,48px) max(16px,calc((100vw - 1160px)/2))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 14px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 12px;font-size:16px}
+input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--men)}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}label.ck{display:flex;gap:10px;align-items:center;min-height:44px}
+.solid{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+a{color:inherit}.soft{color:var(--soft);font-size:15px}
+#hero{background:light-dark(#0d0d0d,#1b1b1b);color:#fff}
+#hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:32px;align-items:center}
+#hero h1{font-size:clamp(34px,6vw,52px);margin:10px 0 12px}#hero h1 span{background:var(--c);color:var(--on);padding:.08em .22em .12em;border-radius:.16em;margin-left:-.05em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#hero p{max-width:56ch;font-size:18px}#hero .next{font-weight:700;margin-top:12px}
+.ask{margin-top:20px}.ask p{font-weight:600;margin-bottom:8px}.yn{display:flex;gap:8px}.yn button{min-width:104px;min-height:52px;font-weight:700;font-size:18px}
+#hero .yn button{background:transparent;color:#fff;border-color:#ffffff80}#hero .yn button[aria-pressed=true]{background:#fff;color:#0d0d0d;border-color:#fff}#hero button:focus-visible{outline-color:#fff}
+.yn button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#ring{width:100%;max-width:300px;justify-self:center;display:block}
+#start form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:680px;margin-top:20px}
+#start .w{grid-column:1/-1}
+#main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 40px;align-items:start}
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:14px}.bar h2{flex:1}
+.wk,#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wk span{text-align:center;color:var(--soft);font-size:14px;font-weight:600;padding-bottom:4px}
+#cal button{aspect-ratio:1/1.1;min-height:48px;padding:5px;border:0;border-radius:10px;background:color-mix(in srgb,var(--c) var(--mix),var(--bg));display:grid;grid-template:auto 1fr/1fr auto;text-align:left;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}
+#cal button.p-non{background:var(--pane)}
+#cal button.bl{background:var(--men);color:#fff}
+#cal button.fc{--h:var(--men);color:var(--ink);background:repeating-linear-gradient(135deg,var(--h) 0 3px,var(--bg) 3px 10px)}
+#cal button.fc span,#cal button.fc small{background:var(--bg);border-radius:5px;padding:1px 4px;justify-self:start}
+#cal button.may{background:repeating-linear-gradient(135deg,var(--men) 0 1.5px,transparent 1.5px 10px),color-mix(in srgb,var(--c) var(--mix),var(--bg))}
+.sw{width:22px;height:22px;border-radius:6px;border:1px solid var(--line)}.sw.a{background:var(--men)}.sw.b{background:repeating-linear-gradient(135deg,var(--men) 0 3px,var(--bg) 3px 7px)}.sw.c{background:repeating-linear-gradient(135deg,var(--men) 0 1px,var(--bg) 1px 7px)}
+#cal button.now{box-shadow:inset 0 0 0 2.5px var(--ink)}
+#cal button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+#cal small{align-self:end;font-size:13px;font-weight:700}
+.key{display:flex;flex-wrap:wrap;gap:8px 16px;margin:16px 0 0;padding:0;list-style:none;font-size:14px}
+.key li{display:flex;gap:6px;align-items:center}.key b{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--c);color:var(--on);font-size:13px}
+details{border-top:1.5px solid var(--line)}summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px}details[open]{padding-bottom:18px}
+#left details{margin-top:20px}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+#day{border-radius:18px;overflow:hidden;background:var(--pane);scroll-margin-top:12px}
+#dh{background:var(--c);color:var(--on);padding:20px}#dh p{margin-top:6px}#dh h2{margin-top:2px}
+.tip{padding:18px 20px;border-bottom:1.5px solid var(--line)}.tip ul{margin:8px 0;padding:0;list-style:none}.tip li{padding:8px 0;border-top:1px solid var(--line)}.tip li b{display:block}.tip dl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 10px;margin:8px 0}.tip dt{font-weight:700}.tip dd{margin:0;font-weight:500}
+.ev{font-size:14px;color:var(--soft);margin-top:6px}
+#log{padding:20px;border-bottom:1.5px solid var(--line)}#log .ask{margin:0}.opts{display:flex;flex-wrap:wrap;gap:8px}
+.chk{list-style:none;margin:16px 0 0;padding:0}.chk li{padding:14px 0;border-top:1.5px solid var(--line)}.chk b{display:block}.chk button{margin-top:8px}
+#stat{background:var(--pane)}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.big{display:flex;flex-wrap:wrap;gap:12px 36px;margin:16px 0}.big b{display:block;font:700 32px/1.1 system-ui,-apple-system,sans-serif}
+.br{display:grid;grid-template-columns:152px minmax(0,1fr) 34px;gap:4px 10px;align-items:center;margin-top:12px;font-size:15px}.br span.t{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.br span.t i{display:block;height:100%;background:var(--c)}
+.br .n{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.warn{border:2px solid var(--men);border-radius:12px;padding:12px 14px;margin-top:14px}
+#set .cols>div{display:grid;gap:14px;align-content:start}#src li{margin-bottom:8px}#src ul{padding-left:20px;margin:0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 10px 8px 18px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 32px);z-index:5}
+#toast button{background:transparent;border-color:currentColor}
+#state{padding:10px max(16px,calc((100vw - 1160px)/2));background:var(--pane);font-size:15px}
+@media(max-width:860px){#main,.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:640px){#hero .in{grid-template-columns:minmax(0,1fr)}#ring{max-width:220px;grid-row:1}#start form{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<p id="state" role="status">Deine Einträge werden geladen …</p>
+
+<section id="hero" class="band p-non" hidden><div class="in">
+ <div><p id="hd"></p><h1 id="ht"></h1><p id="hl"></p><p class="next" id="hn"></p><div class="ask" data-ask="now"></div></div>
+ <svg id="ring" viewBox="0 0 300 300" aria-hidden="true"></svg>
+</div></section>
+
+<section id="start" class="band" hidden style="background:light-dark(#0d0d0d,#1b1b1b);color:#fff;min-height:100svh">
+ <h1 style="font-size:clamp(34px,6vw,50px)">Wann begann deine letzte Periode?</h1>
+ <p style="margin-top:12px;max-width:58ch">Damit berechnet der Kalender deine aktuelle Phase. Ältere Perioden kannst du danach nachtragen, jede macht die Prognose genauer.</p>
+ <form id="sf" style="--line:#ffffff80">
+  <label for="s1">Erster Tag<input type="date" id="s1" required style="color:var(--ink)"></label>
+  <label for="s2">Letzter Tag (leer, wenn sie noch läuft)<input type="date" id="s2" style="color:var(--ink)"></label>
+  <label for="s3">Übliche Zykluslänge in Tagen<input type="number" id="s3" min="20" max="45" value="28" required style="color:var(--ink)"></label>
+  <label class="ck" for="s4"><input type="checkbox" id="s4">Ich verhüte hormonell</label>
+  <p id="serr" class="w" role="alert" hidden></p>
+  <div class="w"><button style="background:#fff;color:#0d0d0d;font-weight:700">Kalender starten</button></div>
+ </form>
+ <label for="i1" style="--line:#ffffff80;margin-top:28px;max-width:420px">Oder eine Sicherung einlesen (CSV-Datei)<input type="file" id="i1" accept=".csv,text/csv" style="color:var(--ink)"></label><p id="ierr1" role="alert" hidden></p></section>
+
+<main id="main" class="band" hidden>
+ <div id="left">
+  <div class="bar"><h2 id="mt"></h2><button id="prev" aria-label="Voriger Monat">←</button><button id="tod">Heute</button><button id="nxt" aria-label="Nächster Monat">→</button></div>
+  <div class="wk" aria-hidden="true"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
+  <div id="cal"></div>
+  <ul class="key" id="key"></ul>
+  <ul class="key"><li><i class="sw a"></i>eingetragen</li><li><i class="sw b"></i>Blutung erwartet</li><li><i class="sw c"></i>früher oder später möglich</li></ul>
+  <details><summary>Ganze Periode nachtragen</summary><form id="rf"><div class="row">
+   <label for="r1">Erster Tag<input type="date" id="r1" required></label><label for="r2">Letzter Tag<input type="date" id="r2" required></label></div>
+   <p id="rerr" style="font-weight:600;margin-top:8px" role="alert" hidden></p><button class="solid" style="margin-top:12px">Eintragen</button></form></details>
+ </div>
+ <article id="day" class="p-non" aria-live="polite">
+  <header id="dh"><p id="dd" style="margin:0"></p><h2 id="dt"></h2><p id="dl"></p></header>
+  <div id="log"><div class="ask" data-ask="sel"></div></div>
+  <div id="tips"></div>
+ </article>
+</main>
+
+<section id="stat" class="band" hidden><div class="cols">
+ <div><h2>Deine Zyklen</h2><div class="big" id="big"></div><div id="cyc"></div></div>
+ <div><h2>Prüfung und Handlungsfelder</h2><ul class="chk" id="chk"></ul></div>
+</div></section>
+
+<section id="set" class="band" hidden><div class="cols">
+ <div><h2>Einstellungen</h2>
+  <label for="e1">Zykluslänge in Tagen<input type="number" id="e1" min="20" max="45" aria-describedby="e1h"></label>
+  <p class="soft" id="e1h"></p>
+  <label class="ck" for="e4"><input type="checkbox" id="e4">Ich verhüte hormonell</label>
+  <p class="soft">Pille, Hormonring, Pflaster, Stäbchen und Dreimonatsspritze unterdrücken den Eisprung meist. Dann gibt es diese Phasen nicht und der Kalender zeigt nur deine Blutungen.</p>
+  <p><strong>Deine Einträge liegen nur auf diesem Gerät.</strong> Entfernst du die Websitedaten oder das Symbol vom Home-Bildschirm, können sie weg sein. Eine gesicherte Datei holt sie zurück.</p>
+  <p class="soft" id="bak"></p>
+  <label for="i2">Sicherung einlesen (CSV-Datei)<input type="file" id="i2" accept=".csv,text/csv"></label><p id="ierr2" role="alert" hidden></p>
+  <div class="opts"><button id="csv" hidden>Als CSV sichern</button><button id="wipe">Alle Daten löschen</button></div>
+ </div>
+ <div id="src"><h2>Was belegt ist und was nicht</h2>
+  <p>Die Phasen sind aus deinen Daten gerechnet, nicht gemessen. Bis zum Eisprung vergingen in 612.613 ausgewerteten Zyklen meist zwischen 10 und 30 Tagen. Deshalb eignet sich der Kalender <strong>nicht zur Verhütung</strong> und ersetzt keine ärztliche Beratung.</p>
+  <p style="margin-top:10px"><strong>Für Training nach Phase spricht:</strong> Sprints wirkten in Dänemark in der Follikelphase besser. Kraft, Muskelkater, Schlaf und Stimmung unterscheiden sich im Schnitt zwischen den Phasen.</p>
+  <p style="margin-top:10px"><strong>Dagegen spricht:</strong> Zwei Schweizer Studien fanden beim Ausdauertraining keinen Vorteil, eine norwegische keine Leistungsunterschiede. In Schweden schwankte die Stimmung gesunder Frauen nicht messbar. Die Unterschiede sind klein und nicht bei jeder Frau gleich. Fühlst du dich anders, geht dein Gefühl vor.</p>
+  <p style="margin-top:10px"><strong>Tipps für nahe Menschen:</strong> Sie stützen sich vor allem auf Interviews mit Menschen in Partnerschaften. Welche Hilfe in welcher Phase wirkt, hat keine der beiden Studien geprüft. Die Zuordnung zu den Phasen ist abgeleitet.</p>
+  <p class="soft" style="margin-top:10px">Für Training und Stimmung zählen hier nur Fachartikel ab 2020 von Forschenden an europäischen Einrichtungen. Übersichtsarbeiten werten auch Studien aus anderen Ländern aus.</p>
+  <details><summary>Quellen</summary>
+  <h3 style="margin-top:14px">Training</h3><ul>
+   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12538072/">Kissow 2025, Dänemark</a>: 49 Frauen zugelost, 25 ausgewertet. Sechs von acht Sprint-Einheiten in der Follikel- oder in der Lutealphase, ein Zyklus.</li>
+   <li><a href="https://pubmed.ncbi.nlm.nih.gov/35471634/">Kissow 2022, Dänemark</a>: Übersicht. Krafttraining in der Follikelphase ist möglicherweise überlegen.</li>
+   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10818650/">Niering 2024, Deutschland</a>: 22 Studien, 433 Frauen. Statische Maximalkraft am höchsten vor dem Eisprung, Studienqualität überwiegend niedrig.</li>
+   <li><a href="https://pubmed.ncbi.nlm.nih.gov/33201156/">Romero-Parra 2021, Spanien</a>: 19 Studien. Muskelkater und Kraftverlust am größten in den ersten Zyklustagen, am kleinsten in der mittleren Lutealphase.</li>
+   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10455893/">Recacha-Ponce 2023, Spanien</a>: Sauerstoffaufnahme 41,8 in den ersten Tagen, 43,9 um den Eisprung.</li>
+   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12110960/">Fort-Vanmeerhaeghe 2025, Spanien</a>: 59 Spielerinnen von 14 bis 18 Jahren, eine Saison. Phasen ohne Hormonmessung bestimmt.</li>
+   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11519221/">Kubica 2024, Schweiz</a>: 26 Frauen, acht Wochen Lauftraining passend oder entgegen dem Zyklus. Kein Unterschied.</li>
+   <li><a href="https://pubmed.ncbi.nlm.nih.gov/37800402/">Kubica 2024, Schweiz (zweite Studie)</a>: 14 Frauen, ebenfalls kein Unterschied.</li>
+   <li><a href="https://pubmed.ncbi.nlm.nih.gov/38600646/">Taylor 2024, Norwegen</a>: 21 Ausdauersportlerinnen, Hormone gemessen. Keine Leistungsunterschiede zwischen den Phasen.</li>
+   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7465566/">Pearce 2020, Großbritannien</a>: 15 Studien zu Sport bei PMS. Wirkung möglich, Qualität niedrig.</li>
+  </ul><h3 style="margin-top:14px">Stimmung</h3><ul>
+   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12511478/">Ronca 2025, Großbritannien</a>: 54 Frauen. Antrieb am höchsten vor und um den Eisprung, Gelassenheit am niedrigsten zu Beginn der Blutung.</li>
+   <li><a href="https://pubmed.ncbi.nlm.nih.gov/37478677/">Pletzer 2023, Österreich</a>: Zwei Gruppen mit 65 und 153 Frauen. Positive Gefühle am stärksten um den Eisprung.</li>
+   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12017372/">Doornweerd 2025, Niederlande</a>: 22 Frauen mit natürlichem Zyklus, 28 Tage täglich befragt, Hormone im Speichel.</li>
+   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12685902/">Badier 2025, Frankreich</a>: 108 Spitzensportlerinnen. Beschwerden an 34 % der Blutungstage, 15 % der Tage davor und 8 % der übrigen Tage.</li>
+   <li><a href="https://pubmed.ncbi.nlm.nih.gov/40976232/">Tornvall 2025, Schweden</a>: 171 Frauen. Keine gesicherten Unterschiede bei Stimmung und Wohlbefinden.</li>
+  </ul><h3 style="margin-top:14px">Nahe Menschen</h3><ul>
+   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13601718/">Wallner 2026, Österreich und Deutschland</a>: Interviews mit 27 Personen in Partnerschaften, überwiegend mit starken Beschwerden. Zeigt Erfahrungen, keine gemessene Wirkung.</li>
+   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12017513/">Hodgetts 2025, Großbritannien</a>: 216 Betroffene mit PMDS und 92 Partnerinnen und Partner. Beide Gruppen berichteten eine geringere Lebens- und Beziehungsqualität als Vergleichspersonen.</li>
+  </ul><h3 style="margin-top:14px">Zyklus und Ernährung</h3><ul>
+   <li><a href="https://pubmed.ncbi.nlm.nih.gov/31482137/">Bull 2019, Schweden und Großbritannien</a>: 612.613 Zyklen, im Mittel 29,3 Tage, Lutealphase 12,4 Tage. Älter als 2020, aber die größte Auswertung hier.</li>
+   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13066135/">Hurtová 2026, Tschechien</a>: sieben Studien zum Ruheumsatz.</li>
+   <li><a href="https://www.gesundheit.gv.at/leben/ernaehrung/vitamine-mineralstoffe/spurenelemente/eisen.html">gesundheit.gv.at, Österreich</a>: 16 mg Eisen pro Tag bei Menstruation.</li>
+   <li>Weltverband für Gynäkologie (FIGO): üblich sind Zyklen von 24 bis 38 Tagen und Blutungen bis 8 Tage.</li>
+  </ul></details>
+  <p class="soft">Hinweise ohne Quelle, etwa zu Pausen, sind Alltagsempfehlungen.</p>
+ </div></div></section>
+<div id="toast" role="status" hidden><span id="tt"></span><button id="undo">Rückgängig</button></div>
+
+<script id="core">
+const num=k=>{const[a,b,c]=k.split('-');return Date.UTC(a,b-1,c)/864e5},key=n=>new Date(n*864e5).toISOString().slice(0,10);
+const med=a=>{const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return Math.round(s.length%2?s[m]:(s[m-1]+s[m])/2)};
+// flow: 0 = nein, ab 2 = ja, fehlt = nicht beantwortet. Tage sind ganze Zahlen (Tage seit 1970).
+function model(days,set,now){
+ const P=[],X=[],no=n=>days[key(n)]?.flow===0,noIn=(a,b)=>{for(let n=a;n<=b;n++)if(no(n))return n;return null};
+ for(const n of Object.keys(days).filter(k=>days[k].flow>=2).map(num).sort((a,b)=>a-b)){const l=P.at(-1);
+  if(l&&(n-l.e<=3||(n-l.s<=9&&noIn(l.e+1,n-1)===null)))l.e=n;
+  else if(l&&n-l.s<15)X.push(n); // Zwischenblutung, kein neuer Zyklus
+  else P.push({s:n,e:n})}
+ const lens=P.slice(1).map((p,i)=>p.s-P[i].s),ok=lens.filter(x=>x<=60).slice(-6),L=ok.length?med(ok):set.cycle;
+ // Dauer zählt nur, wenn das Ende bekannt ist: mehrere Tage eingetragen oder ein Nein danach
+ const end=p=>{const x=noIn(p.e+1,p.s+9);return x!==null&&(p.e===p.s||x===p.e+1)?x-1:p.e>p.s&&now-p.e>2?p.e:null};
+ const done=P.map(end).map((e,i)=>e===null?0:e-P[i].s+1).filter(Boolean).slice(-6),D=done.length?med(done):set.period;
+ const pend=p=>{const e=end(p);return e!==null?e:Math.max(p.e,p.s+D-1)};
+ const lo=ok.length>2?Math.min(7,Math.max(1,L-Math.min(...ok))):3,hi=ok.length>2?Math.min(7,Math.max(1,Math.max(...ok)-L)):3;
+ const last=P.at(-1),exp=last?last.s+L:null,over=last?now-exp:-1;
+ const ovu=(e,pe)=>Math.max(e-14,pe+3);
+ const cut=(d,e,pe)=>{const ov=ovu(e,pe);return d<=pe?'men':d<ov-1?'fol':d<=ov+1?'ovu':d>=e-5?'lutS':'lutE'};
+ function info(d){
+  let i=P.length-1;while(i>=0&&P[i].s>d)i--;
+  if(i<0||set.horm)return{ph:null,why:set.horm?'horm':'none'};
+  const p=P[i],pe=pend(p),q=P[i+1],r=(s,e,x)=>({ph:cut(d,e,x),s,e,day:d-s+1,ov:ovu(e,x),pe:x});
+  if(q)return q.s-p.s>60?(d<=pe?{ph:'men',s:p.s,day:d-p.s+1,pe}:{ph:null,why:'gap'}):r(p.s,q.s,pe);
+  if(d<exp)return r(p.s,exp,pe);
+  if(over>14)return{ph:null,why:'long',over};
+  if(over>=0&&d<=now)return{ph:'lutS',s:p.s,e:now+1,day:d-p.s+1,late:d-exp,ov:ovu(exp,pe),pe};
+  const b=over>=0?now+1:exp,k=Math.floor((d-b)/L);
+  if(k>5)return{ph:null,why:'far'};
+  const s=b+k*L;return r(s,s+L,s+D-1)}
+ const may=d=>!set.horm&&last&&over<0&&d>now&&d>=exp-lo&&d<=exp+hi+D-1&&!(d>=exp&&d<exp+D);
+ return{P,X,lens,ok,L,D,lo,hi,info,exp,over,last,pend,may}}
+// Prüft Angaben und Muster. d = Tag zum Anspringen.
+function checks(M,set,now){const o=[],a=(t,x,d)=>o.push({t,x,d}),rc=M.ok,f=n=>new Intl.DateTimeFormat('de-DE',{timeZone:'UTC',day:'numeric',month:'long'}).format(new Date(n*864e5));
+ if(!M.last){a('Es fehlt eine Periode','Trage den ersten Tag deiner letzten Periode ein, sonst ist keine Prognose möglich.');return o}
+ for(const n of M.X.slice(-3))a(`Blutung am ${f(n)} passt nicht zum Zyklus`,'Sie liegt weniger als 15 Tage nach Beginn der letzten Periode. Ich zähle sie als Zwischenblutung. Prüfe das Datum. War es keine Fehleingabe, lass Blutungen zwischen den Perioden ärztlich abklären.',n);
+ M.lens.forEach((x,i)=>{if(x>60&&i>=M.lens.length-6)a(`Lücke von ${x} Tagen`,`Zwischen ${f(M.P[i].s)} und ${f(M.P[i+1].s)} fehlt vermutlich eine Periode. Trage sie nach. Der Abstand zählt nicht für die Prognose. Hattest du wirklich keine, sprich das ärztlich an.`,M.P[i].s)});
+ for(const p of M.P.slice(-6))if(p.e-p.s>7)a(`Periode ab ${f(p.s)} dauerte ${p.e-p.s+1} Tage`,'Üblich sind bis zu 8 Tage. Prüfe die Eingabe. Kommt das öfter vor, lass es abklären, auch wegen Eisenmangel.',p.s);
+ if(set.horm)return o;
+ if(M.over>=90)a('Seit über drei Monaten keine Periode','Vereinbare einen Termin in der Frauenarztpraxis, falls keine Schwangerschaft vorliegt.');
+ else if(M.over>14)a(`Periode ${M.over} Tage überfällig`,'Hast du vergessen, sie einzutragen? Wenn nicht: Schwangerschaftstest machen, wenn das möglich ist, sonst ärztlich abklären.');
+ else if(M.over>0)a(`Periode ${M.over} ${M.over===1?'Tag':'Tage'} überfällig`,'Ein paar Tage Abweichung sind normal. Antworte mit Ja, sobald sie beginnt.');
+ const kurz=rc.filter(x=>x<24).length,lang=rc.filter(x=>x>38).length;
+ if(kurz||lang)a(`${kurz+lang} von ${rc.length} Zyklen außerhalb von 24 bis 38 Tagen`,'Prüfe die Startdaten. Bei mehreren solchen Zyklen ist ein Arzttermin sinnvoll.');
+ if(rc.length>2&&Math.max(...rc)-Math.min(...rc)>9)a('Deine Zykluslänge schwankt stark',`Sie lag zwischen ${Math.min(...rc)} und ${Math.max(...rc)} Tagen. Phasen und Prognose sind dadurch unsicher. Hält das an, lass es abklären.`);
+ if(rc.length<3)a(rc.length?`Erst ${rc.length} vollständige${rc.length===1?'r':''} Zykl${rc.length===1?'us':'en'}`:'Prognose beruht auf deiner Schätzung',`Trage ältere Perioden nach. Ab drei Zyklen rechnet die Prognose mit deiner eigenen Schwankung, bis dahin mit pauschal 3 Tagen.`);
+ return o}
+</script>
+<script>{
+const $=i=>document.getElementById(i),now=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
+const PH={
+men:{a:'M',n:'Menstruation',l:'Östrogen und Progesteron sind niedrig. Beschwerden sind jetzt am häufigsten, die Erholung nach hartem Krafttraining dauert eher länger.',sp:[['Lockere Ausdauer','30 bis 45 Minuten gehen, radeln oder schwimmen'],['Leichteres Krafttraining','Weniger Gewicht oder ein bis zwei Sätze weniger, danach 48 Stunden Pause für dieselben Muskeln'],['Yoga oder Dehnen','20 bis 30 Minuten, wenn Krämpfe stören']],sw:'Muskelkater und Kraftverlust nach hartem Training waren in einer spanischen Metaanalyse in dieser Phase am größten. Die Autorinnen und Autoren raten zu weniger Last oder längeren Pausen.',se:'mittel, 19 Studien',t:[
+ ['Ernährung','Eisen aus Linsen, Haferflocken, Kürbiskernen oder magerem rotem Fleisch, dazu Paprika oder Zitrus','Kaffee und Schwarztee direkt zum Essen, sie bremsen die Eisenaufnahme','Der Bedarf liegt bei 16 mg Eisen pro Tag, im ganzen Zyklus.','gut'],
+ ['Stimmung','Wärme, Schlaf, kleinere Tagesziele','Große Vorhaben an Schmerztagen','Antrieb und Gelassenheit sind im Schnitt am niedrigsten, positive Gefühle am schwächsten. Die gemessene Denkleistung war dabei nicht schlechter.','mittel, zwei Studien aus London und Salzburg']]},
+fol:{a:'F',n:'Follikelphase',l:'Das Östrogen steigt, Beschwerden sind selten. Nach europäischen Daten das beste Fenster für harte Einheiten.',sp:[['Schweres Krafttraining','Zwei- bis dreimal pro Woche, große Übungen, jetzt Gewichte steigern'],['Sprint-Intervalle','Ein- bis zweimal pro Woche 4 bis 6 × 30 Sekunden sehr schnell, dazwischen 3 Minuten locker. Ungeübt mit 3 beginnen'],['Lockere Ausdauer','30 bis 45 Minuten zwischen den harten Tagen']],sw:'In einer dänischen Studie verbesserten trainierte Frauen ihre Leistung nur, wenn die meisten Sprints in dieser Phase lagen. Die Maximalkraft ist kurz vor dem Eisprung im Schnitt etwas höher.',se:'mittel für Sprints und Maximalkraft, offen für Muskelaufbau',t:[
+ ['Ernährung','Kohlenhydrate rund um harte Einheiten, Eiweiß zu jeder Mahlzeit, Ballaststoffe (Ziel 30 g am Tag)','Hungern in den Wochen mit dem härtesten Training','Eine Diät ist kein Teil dieser Phase. Harte Einheiten brauchen Energie.','Alltagsempfehlung'],
+ ['Stimmung','Neues, Anstrengendes und Verabredungen','Alles in diese Tage zu packen','Der Antrieb steigt zum Eisprung hin. Mehr Östrogen ging mit weniger Stress und mehr sexueller Lust einher.','mittel, Studien aus London und Utrecht']]},
+ovu:{a:'E',n:'Eisprungphase',l:'Das Östrogen hat seinen Höhepunkt. Der Tag ist nur geschätzt und kann deutlich danebenliegen.',sp:[['Bestleistung testen','Schwere Kraftübungen oder ein schneller Lauf, wenn du dich fit fühlst'],['Intervalle','Etwa 4 × 4 Minuten zügig, dazwischen 3 Minuten locker'],['Spiel und Tempo','Ballsport oder Tanzen, vorher 10 Minuten aufwärmen']],sw:'Die Ausdauerleistung lag in einer spanischen Studie rund 5 % höher als während der Menstruation. Eine norwegische Studie mit Ausdauersportlerinnen fand keinen Unterschied.',se:'uneinheitlich',t:[
+ ['Ernährung','Regelmäßige Mahlzeiten mit Eiweiß, Gemüse und Vollkorn','Mahlzeiten rund ums Training auslassen','Besondere Regeln für diese Tage sind nicht belegt.','Alltagsempfehlung'],
+ ['Stimmung','Gespräche, Auftritte, Verabredungen','Zu wenig Schlaf','Positive Gefühle sind im Schnitt am stärksten und Beschwerden am seltensten. Auch der Antrieb ist hoch.','mittel, Studien aus Salzburg und London']]},
+lutE:{a:'L',n:'Frühe Lutealphase',l:'Das Progesteron steigt, die Körpertemperatur auch. Kraft geht weiter, sehr harte Sprints werden weniger.',sp:[['Krafttraining','Zweimal pro Woche mit normalem Gewicht, auch höhere Umfänge sind möglich'],['Gleichmäßige Ausdauer','40 bis 60 Minuten ruhig, bei Hitze kühler trainieren und mehr trinken'],['Höchstens eine Sprint-Einheit','Nur wenn du gut schläfst, sonst durch lockeres Radeln ersetzen']],sw:'Muskelkater und Kraftverlust waren hier am kleinsten. Lagen dagegen die meisten Sprints in der Lutealphase, sank in der dänischen Studie die maximale Sauerstoffaufnahme um rund 3 %.',se:'mittel',t:[
+ ['Ernährung','Sättigendes wie Hülsenfrüchte, Vollkorn, Eiweiß und Nüsse','Strenge Diäten','Der Ruheumsatz steigt in den meisten Studien leicht, um etwa 30 bis 120 kcal am Tag. Das entspricht höchstens einem kleinen Snack.','mittel, Übersicht aus Tschechien'],
+ ['Stimmung','Ruhige Abende, feste Schlafzeiten','Volle Tage ohne Pause','Der Antrieb lässt nach, viele sind gelassener als in den ersten Zyklustagen. Mehr Progesteron ging mit mehr Reizbarkeit und weniger Energie einher.','mittel, Studien aus London und Utrecht']]},
+lutS:{a:'P',n:'Späte Lutealphase',l:'Progesteron und Östrogen fallen ab. Schlaf und Energie sind bei vielen schlechter, Zeit für Entlastung.',sp:[['Moderate Ausdauer','30 bis 45 Minuten zügig gehen, radeln oder schwimmen'],['Krafttraining in Kurzform','Gleiche Übungen, etwa ein Drittel weniger Sätze, keine Bestleistungen'],['Yoga oder Pilates','20 bis 40 Minuten, auch an müden Tagen machbar']],sw:'Junge Teamsportlerinnen in Spanien schliefen in der Lutealphase schlechter, waren müder und verletzten sich öfter. Wärm dich länger auf. Regelmäßiger Sport über mindestens acht Wochen kann PMS lindern.',se:'mittel für Schlaf und Müdigkeit, niedrig für PMS',t:[
+ ['Ernährung','Regelmäßig essen, Vollkorn, Gemüse und calciumreiche Lebensmittel','Alkohol und spätes Koffein, beides stört den Schlaf','Heißhunger ist in diesen Tagen häufig. Regelmäßige, sättigende Mahlzeiten können ihn abfangen.','Alltagsempfehlung'],
+ ['Stimmung','Zeitpuffer, Schlaf, Bewegung','Konflikte und große Entscheidungen, wenn du merkst, dass du gereizt bist','Eher angespannt und gereizt, kurz vor der Blutung eher niedergeschlagen und müde. Belastet dich das stark, hol dir ärztliche Hilfe, denn PMS ist behandelbar.','mittel, Studie aus Utrecht mit 22 Frauen']]}};
+// Für nahe Menschen: Hilft, Stört, Hintergrund, Beleglage
+const NAH={
+men:['Fragen, was gerade guttut. Wärmflasche bringen, einkaufen oder den Haushalt übernehmen','Genervt reagieren, zu Sex drängen oder ungefragt Ruhe verordnen','In Interviews half es, wenn jemand zuhörte und mit anpackte, etwa Tampons nachkaufte. Ungefragte Ratschläge empfanden manche als bevormundend.','niedrig bis mittel, Interviews mit 27 Personen in Österreich'],
+fol:['Zusammen etwas unternehmen. In Ruhe besprechen, was an schweren Tagen hilft und was nicht','Dauernd gute Laune erwarten','An Schmerztagen fällt es vielen schwer zu erklären, was sie brauchen. Deshalb passt das Gespräch besser in beschwerdearme Tage.','abgeleitet aus Interviews, für diese Phase nicht geprüft'],
+ovu:['Verabredungen und gemeinsame Pläne, wenn beide Lust haben','Aus der Phase auf Laune oder Lust schließen','Im Schnitt ist die Stimmung jetzt am besten. Das sagt wenig über den einzelnen Tag, also lieber fragen als vermuten.','abgeleitet aus Stimmungsstudien, für diese Phase nicht geprüft'],
+lutE:['Ruhige Abende anbieten und schon jetzt klären, wer kurz vor und während der Blutung kocht, einkauft oder Termine übernimmt','Die kommenden Tage mit Terminen füllen','Wer vorher abspricht, muss an schweren Tagen weniger erklären. Interviewte beschrieben gute Hilfe als Teamarbeit.','abgeleitet aus Interviews, für diese Phase nicht geprüft'],
+lutS:['Zuhören, Aufgaben abnehmen und bei Streit eine Pause anbieten','Gereiztheit als Laune oder Überempfindlichkeit abtun, sich zurückziehen','Verständnis schuf in Interviews Nähe, Abwehr führte dazu, Beschwerden zu verstecken. Bei sehr starken Beschwerden vor der Blutung (PMDS) leiden oft beide. Dann ist ärztliche Hilfe sinnvoll.','niedrig bis mittel, Interviews in Österreich und eine britische Befragung']};
+const DEF={cycle:28,period:5,luteal:13,horm:false},LIM={cycle:[20,45],period:[2,10],luteal:[9,17]};
+let years={},set={...DEF},over={},T=now(),sel=T,vm=null,M,sure='',col=null,ready=false,hasSet=false,undoS=null,tm,dl=null;
+const fmt=(n,o)=>new Intl.DateTimeFormat('de-DE',{timeZone:'UTC',...o}).format(new Date(n*864e5)),long={weekday:'long',day:'numeric',month:'long'},short={day:'numeric',month:'short'};
+const blank=()=>({flow:null});
+const clean=e=>({flow:Number.isInteger(e?.flow)&&e.flow>=0&&e.flow<=4?e.flow:null});
+const yes=e=>e.flow>=2;
+function all(){const o={};for(const y in years)for(const k in years[y])if(/^\d{4}-\d\d-\d\d$/.test(k))o[k]=clean(years[y][k]);for(const k in over)o[k]=clean(over[k]);return o}
+let D={};const get=n=>D[key(n)]||blank();
+const plural=(n,a='Tag',b='Tagen')=>n+' '+(n===1?a:b);
+const say=t=>{$('state').textContent=t;$('state').hidden=!t};
+
+// Alle Einträge liegen im Speicher dieses Browsers. Nichts davon geht an den Server.
+const KEY='zyklus-v1';let meta={};
+const readL=()=>{const o=JSON.parse(localStorage.getItem(KEY)||'null');return o&&o.docs?o:{docs:{},meta:{}}};
+const writeL=o=>{const t=JSON.stringify(o);localStorage.setItem(KEY,t);if(localStorage.getItem(KEY)!==t)throw Error('nicht gespeichert')};
+const setMeta=p=>{const o=readL();meta=o.meta={...o.meta,...p};writeL(o)};
+const local={doc:id=>({set:async d=>{const o=readL();o.docs[id]=d;writeL(o)},update:async d=>{const o=readL();o.docs[id]={days:{...o.docs[id]?.days,...d.days}};writeL(o)}})};
+function load(){const o=readL(),st=o.docs.settings,z={...DEF};meta=o.meta||{};years={};for(const id in o.docs)if(/^y-\d{4}$/.test(id))years[id.slice(2)]=o.docs[id].days||{};
+ hasSet=!!st;if(st){for(const k in LIM)if(st[k]>=LIM[k][0]&&st[k]<=LIM[k][1])z[k]=Math.round(st[k]);z.horm=st.horm===true}set=z}
+
+// Speichern: nacheinander, Änderungen am selben Jahr werden gebündelt
+let q={},busy=false;
+async function flush(){if(busy||!col)return;busy=true;
+ try{for(;;){const y=Object.keys(q)[0];if(!y)break;const p=q[y];delete q[y];
+  try{const ref=col.doc(y);
+   if(y==='settings')await ref.set(p);
+   else if(years[y.slice(2)])await ref.update({days:p});
+   else{await ref.set({days:p})}
+   if(y!=='settings'){const yy=years[y.slice(2)]={...years[y.slice(2)]};for(const k in p){yy[k]=p[k];if(over[k]===p[k])delete over[k]}}
+   say('')}
+  catch(e){q[y]=y==='settings'?(q[y]||p):{...p,...q[y]};throw e}}}
+ catch(e){say(e?.code==='quota_exceeded'?'Der Speicher ist voll. Der letzte Eintrag ist nicht gesichert.':'Nicht gespeichert. Ich versuche es in 15 Sekunden noch einmal, lass die Seite so lange offen.');setTimeout(flush,15000)}
+ finally{busy=false}}
+function put(ch,msg){const old={};for(const k in ch){old[k]=D[k]||blank();over[k]=ch[k];(q['y-'+k.slice(0,4)]??={})[k]=ch[k]}
+ if(msg!==undefined){undoS=old;$('tt').textContent=msg;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,8000)}
+ flush();draw()}
+function putSet(p){set={...set,...p};hasSet=true;q.settings={...set};flush();draw()}
+
+const dm={day:'numeric',month:'long'};
+function when(i,d){if(i.late>0)return `Deine Periode war vor ${plural(i.late)} erwartet.`;if(i.late===0)return 'Heute wird deine Periode erwartet.';
+ if(!i.e)return '';if(i.e===M.exp&&M.over<0)return `Nächste Blutung um den ${fmt(i.e,dm)}, möglich vom ${fmt(Math.max(T,i.e-M.lo),dm)} bis ${fmt(i.e+M.hi,dm)}.`;
+ return `${i.e>T?'Nächste Blutung voraussichtlich':'Nächste Blutung'} am ${fmt(i.e,dm)}.`}
+const WHY={horm:['Keine Zyklusphasen','Bei hormoneller Verhütung gibt es meist keinen Eisprung. Der Kalender zeigt deine Blutungen.'],none:['Noch keine Phase','Für diesen Tag fehlt eine frühere Periode. Trage sie nach, wenn du das Datum kennst.'],gap:['Phase unklar','Zwischen den eingetragenen Perioden liegen mehr als 60 Tage. Vielleicht fehlt eine.'],long:['Phase unklar','Deine Periode ist mehr als zwei Wochen überfällig. Falls sie da war, trage sie nach. Sonst mach einen Schwangerschaftstest, wenn das möglich ist, oder lass es ärztlich abklären.'],far:['Noch keine Prognose','So weit im Voraus wäre die Schätzung zu ungenau.']};
+const head=i=>i.ph?[i.late>0?'Periode überfällig':PH[i.ph].n,PH[i.ph].l]:WHY[i.why];
+
+function draw(){D=all();M=model(D,set,T);const any=M.P.length||hasSet;
+ $('start').hidden=!!any||!ready;for(const x of['hero','main','stat','set'])$(x).hidden=!any||!ready;if(!any||!ready)return;
+ const i=M.info(T),h=head(i);$('hero').className='band p-'+(i.ph||'non');
+ $('hd').textContent='Heute, '+fmt(T,long);$('ht').innerHTML='<span></span>';$('ht').firstChild.textContent=h[0];$('hl').textContent=h[1];$('hn').textContent=when(i,T);
+ asks();
+ ring(i);cal();day();stats();
+ $('bak').textContent=meta.bak?`Letzte Sicherung: ${fmt(meta.bak,{day:'numeric',month:'long',year:'numeric'})}.`:'Du hast noch keine Sicherung gespeichert.';
+ const calc=M.ok.length>0,e1=$('e1');e1.readOnly=calc;e1.style.background=calc?'var(--pane)':'';if(calc||document.activeElement!==e1)e1.value=M.L;
+ $('e1h').textContent=calc?`Automatisch übernommen: typischer Wert aus ${M.ok.length===1?'deinem letzten Zyklus':`deinen letzten ${M.ok.length} Zyklen`}. Er passt sich mit jeder neuen Periode an.`:'Deine Angabe. Sobald zwei Perioden eingetragen sind, übernimmt die App den berechneten Wert.';$('e4').checked=set.horm}
+function ring(i){const g=$('ring');g.style.display=i.e?'':'none';if(!i.e)return;const N=i.e-i.s;let o='';
+ for(let k=0;k<N;k++){const a=k/N*2*Math.PI-Math.PI/2,p=M.info(i.s+k).ph||'non',t=i.s+k===T,x=150+122*Math.cos(a),y=150+122*Math.sin(a);
+  o+=`<circle cx="${x}" cy="${y}" r="${t?19:Math.min(10,330/N)}" fill="var(--${p})" stroke="#fff" stroke-width="${t?5:0}"/>`}
+ g.innerHTML=o+`<text x="150" y="146" text-anchor="middle" fill="#fff" font-size="56" font-family="system-ui,-apple-system,sans-serif">${i.day}</text><text x="150" y="180" text-anchor="middle" fill="#fff" font-size="19" font-weight="600">${i.late>=0?'Zyklustag':'von '+N+' Zyklustagen'}</text>`}
+function cal(){const[y,m]=vm,f=Date.UTC(y,m,1)/864e5,n=new Date(Date.UTC(y,m+1,0)).getUTCDate(),off=(new Date(f*864e5).getUTCDay()+6)%7;
+ $('mt').textContent=fmt(f,{month:'long',year:'numeric'});
+ if($('cal').dataset.m!==f+'')$('cal').replaceChildren(...Array.from({length:n},(_,k)=>{const b=document.createElement('button');b.dataset.d=f+k;b.append(document.createElement('span'),document.createElement('small'));if(!k)b.style.gridColumnStart=off+1;return b}));
+ $('cal').dataset.m=f;
+ for(const b of $('cal').children){const d=+b.dataset.d,i=M.info(d),e=get(d),bl=e.flow>=2;
+  const fc=!bl&&e.flow!==0&&i.ph==='men',may=!bl&&!fc&&M.may(d);
+  b.className=`p-${i.ph||'non'}${bl?' bl':fc?' fc':may?' may':''}${d===T?' now':''}`;
+  b.children[0].textContent=d-f+1;b.children[1].textContent=i.ph?PH[i.ph].a:bl?'M':'';
+  b.setAttribute('aria-pressed',d===sel);b.setAttribute('aria-label',`${fmt(d,long)}, ${head(i)[0]}${bl?', Tage eingetragen':fc?', Blutung erwartet':may?', Blutung möglich':''}`)}}
+function asks(){for(const g of document.querySelectorAll('[data-ask]')){const n=g.dataset.ask==='now'?T:sel,e=get(n),i=M.info(n);
+ g.querySelector('p').textContent=n===T?'Hast du heute deine Tage?':`Hattest du am ${fmt(n,dm)} deine Tage?`;
+ g.querySelector('[data-v="3"]').setAttribute('aria-pressed',yes(e));g.querySelector('[data-v="0"]').setAttribute('aria-pressed',e.flow===0);
+ g.querySelector('small').textContent=e.flow===null&&i.ph==='men'?'Noch offen, ich gehe von Ja aus.':''}}
+let shown='';
+const nah=k=>{const t=NAH[k];return `<section class="tip" id="nah"><h3>Für nahe Menschen</h3><dl><dt>Hilft</dt><dd>${t[0]}</dd><dt>Stört</dt><dd>${t[1]}</dd></dl><p>${t[2]}</p><p class="ev">Beleglage: ${t[3]}</p><button type="button" data-copy="${k}" style="margin-top:12px">Tipps kopieren</button><p class="ev">Kopiert werden nur Phase und Tipps, keine Daten aus deinem Kalender.</p></section>`};
+async function copy(b){const k=b.dataset.copy,t=NAH[k],x=`${PH[k].n}\nHilft: ${t[0]}.\nStört: ${t[1]}.\nJeder Mensch erlebt das anders. Im Zweifel einfach fragen.`;let ok=false;
+ try{await navigator.clipboard.writeText(x);ok=true}catch(e){const a=document.createElement('textarea');a.value=x;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove();b.focus({preventScroll:true})}
+ b.textContent=ok?'Kopiert':'Kopieren klappt hier nicht';setTimeout(()=>b.textContent='Tipps kopieren',4000)}
+$('tips').onclick=x=>{const b=x.target.closest('[data-copy]');if(b)copy(b)};
+function day(){const i=M.info(sel),h=head(i);$('day').className='p-'+(i.ph||'non');
+ $('dd').textContent=(sel===T?'Heute, ':'')+fmt(sel,long)+(i.day?`, Zyklustag ${i.day}`:'')+(sel>T&&i.ph?' (Prognose)':'');
+ $('dt').textContent=h[0];$('dl').textContent=sel===T?'':h[1];$('dl').hidden=sel===T;
+ if(shown!==i.ph+''){shown=i.ph+'';const p=PH[i.ph];$('tips').innerHTML=p?`<section class="tip"><h3>Sport</h3><ul>${p.sp.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ul><p>${p.sw}</p><p class="ev">Beleglage: ${p.se}</p></section>`+p.t.map(t=>`<section class="tip"><h3>${t[0]}</h3><dl><dt>Mehr</dt><dd>${t[1]}</dd><dt>Weniger</dt><dd>${t[2]}</dd></dl><p>${t[3]}</p><p class="ev">Beleglage: ${t[4]}</p></section>`).join('')+nah(i.ph):''}
+ $('log').hidden=sel>=T}
+function stats(){
+ $('big').innerHTML=`<div><b>${M.L} Tage</b>${M.ok.length?'typische Zykluslänge':'Zykluslänge (deine Angabe)'}</div><div><b>${M.D} Tage</b>Dauer der Periode</div>${M.last&&!set.horm&&M.over<=14?`<div><b>${M.over>0?'überfällig':fmt(M.exp,short)}</b>nächste Blutung</div>`:''}`;
+ const r=M.P.map((p,i)=>({p,len:M.lens[i]})).slice(-6).reverse();
+ $('cyc').innerHTML=r.map(x=>`<div class="br p-men" style="grid-template-columns:96px minmax(0,1fr) 74px"><span>ab ${fmt(x.p.s,short)}</span><span class="t"><i style="width:${Math.min(100,(x.len||T-x.p.s+1)/45*100)}%"></i></span><span class="n">${x.len?plural(x.len,'Tag','Tage'):'läuft'}</span></div>`).join('')||'<p class="soft">Noch keine Periode eingetragen.</p>';
+ const c=checks(M,set,T);$('chk').innerHTML=c.map(x=>`<li><b>${x.t}</b>${x.x}${x.d?`<br><button data-go="${x.d}">Im Kalender zeigen</button>`:''}</li>`).join('')||'<li><b>Keine Auffälligkeiten</b>Deine Angaben passen zusammen und liegen im üblichen Bereich.</li>'}
+
+const month=n=>{const d=new Date(n*864e5);return[d.getUTCFullYear(),d.getUTCMonth()]};vm=month(T);
+function pick(n,scroll){sel=n;vm=month(n);draw();if(scroll&&innerWidth<=860)$('day').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+$('key').innerHTML=Object.entries(PH).map(([k,p])=>`<li class="p-${k}"><b>${p.a}</b>${p.n}</li>`).join('');
+for(const g of document.querySelectorAll('[data-ask]')){g.innerHTML='<p></p><div class="yn"><button type="button" data-v="3">Ja</button><button type="button" data-v="0">Nein</button></div><small class="soft" style="color:inherit"></small>';
+ g.onclick=x=>{const b=x.target.closest('button');if(!b)return;const n=g.dataset.ask==='now'?T:sel,v=+b.dataset.v,c=get(n).flow,on=v?c>=2:c===0;put({[key(n)]:{flow:on?null:v}},on?'Antwort entfernt.':v?'Ja gespeichert.':'Nein gespeichert.');if(M.X.includes(n))$('tt').textContent='Gespeichert, aber ungewöhnlich früh. Siehe Prüfung.'}}
+$('chk').onclick=x=>{const b=x.target.closest('[data-go]');if(b){pick(+b.dataset.go);$('main').scrollIntoView()}};
+$('cal').onclick=x=>{const b=x.target.closest('button');if(b)pick(+b.dataset.d,true)};
+$('cal').onkeydown=x=>{const s={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[x.key];if(!s)return;x.preventDefault();const d=+x.target.dataset.d+s;pick(d);document.querySelector(`#cal [data-d="${d}"]`)?.focus()};
+const go=s=>{const d=new Date(Date.UTC(vm[0],vm[1]+s,1));vm=[d.getUTCFullYear(),d.getUTCMonth()];cal()};
+$('prev').onclick=()=>go(-1);$('nxt').onclick=()=>go(1);$('tod').onclick=()=>pick(T);
+$('undo').onclick=()=>{if(undoS)put(undoS);undoS=null;$('toast').hidden=true};
+function range(a,b,err){const bad=t=>{err.textContent=t;err.hidden=!t;return null};if(!a)return bad('Bitte gib den ersten Tag an.');const x=num(a);let y=b?num(b):null;
+ if(x>T||y>T)return bad('Das Datum liegt in der Zukunft.');if(T-x>1100)return bad('Das Datum liegt mehr als drei Jahre zurück. Bitte prüfe das Jahr.');if(y===null)y=T-x<set.period?T:x;if(y<x)return bad('Der letzte Tag liegt vor dem ersten.');if(y-x>14)return bad('Mehr als 15 Tage am Stück: Bitte prüfe die Daten.');bad('');
+ const c={};for(let n=x;n<=y;n++)c[key(n)]={flow:3};if(b&&y<T&&!(get(y+1).flow>=2))c[key(y+1)]={flow:0};
+ // Unplausible Eingaben erst nach Bestätigung
+ const m=model({...D,...c},set,T),z=m.X.filter(n=>!M||!M.X.includes(n)),k=m.lens.filter(l=>l<21).length>(M?M.lens.filter(l=>l<21).length:0),sig=a+b;
+ if((z.length||k)&&sure!==sig){sure=sig;return bad(`${z.length?'Zwischen zwei Perioden lägen dann weniger als 15 Tage.':'Ein Zyklus wäre dann kürzer als 21 Tage.'} Stimmen die Daten? Wenn ja, tippe noch einmal auf den Knopf.`)}
+ sure='';return c}
+$('rf').onsubmit=x=>{x.preventDefault();const c=range($('r1').value,$('r2').value,$('rerr'));if(!c)return;const a=num($('r1').value);put(c,`Periode ab ${fmt(a,short)} eingetragen.`);vm=month(a);cal();x.target.reset()};
+$('sf').onsubmit=x=>{x.preventDefault();const c=range($('s1').value,$('s2').value,$('serr'));if(!c)return;putSet({cycle:Math.round(+$('s3').value)||28,horm:$('s4').checked});put(c);scrollTo(0,0)};
+$('e1').onchange=()=>{if($('e1').readOnly)return;const v=Math.round(+$('e1').value);if(v>=20&&v<=45)putSet({cycle:v});else $('e1').value=set.cycle};
+$('e4').onchange=()=>putSet({horm:$('e4').checked});
+let wt;$('wipe').onclick=async()=>{const b=$('wipe');if(!wt){b.textContent='Wirklich alles endgültig löschen?';wt=setTimeout(()=>{wt=null;b.textContent='Alle Daten löschen'},5000);return}
+ clearTimeout(wt);wt=null;b.textContent='Alle Daten löschen';if(!col)return;if(busy){say('Es wird noch gespeichert. Bitte versuche es gleich noch einmal.');return}
+ try{localStorage.removeItem(KEY);meta={};years={};over={};q={};set={...DEF};hasSet=false;$('toast').hidden=true;draw();scrollTo(0,0)}catch(e){say('Löschen fehlgeschlagen. Bitte versuche es noch einmal.')}};
+$('csv').onclick=async()=>{const rows=Object.keys(D).sort().filter(k=>D[k].flow!==null).map(k=>{const p=M.info(num(k)).ph;return[k,yes(D[k])?'ja':'nein',p?PH[p].n:''].join(';')});
+ try{await dl.save({filename:'zykluskalender.csv',data:'\ufeff'+['Datum;Tage;Phase (geschätzt)',...rows,`#Zykluslänge;${set.cycle};`,`#Hormonell;${set.horm?'ja':'nein'};`].join('\r\n')});setMeta({bak:T});draw()}catch(e){}};
+async function restore(inp,err){const bad=t=>{err.textContent=t;err.hidden=!t};bad('');const file=inp.files[0];if(!file||!col)return;
+ if(file.size>1e6)return bad('Die Datei ist zu groß für eine Sicherung.');const ch={},st={};let n=0;
+ try{for(const l of(await file.text()).replace(/^\ufeff/,'').split(/\r?\n/)){const[a,b]=l.split(/[;,]/).map(x=>x.trim().replace(/^"|"$/g,''));
+  if(/^\d{4}-\d\d-\d\d$/.test(a)&&/^(ja|nein)$/.test(b)){const d=num(a);if(key(d)===a&&d<=T&&d>T-7300){ch[a]={flow:b==='ja'?3:0};n++}}
+  else if(a==='#Zykluslänge'&&+b>=20&&+b<=45)st.cycle=Math.round(+b);else if(a==='#Hormonell')st.horm=b==='ja'}}catch(e){return bad('Die Datei ließ sich nicht lesen.')}
+ inp.value='';if(!n)return bad('In dieser Datei stehen keine Einträge aus dem Kalender.');putSet(st);put(ch,plural(n,'Tag','Tage')+' aus der Sicherung übernommen.')}
+$('i1').onchange=()=>restore($('i1'),$('ierr1'));$('i2').onchange=()=>restore($('i2'),$('ierr2'));
+setInterval(()=>{const n=now();if(n!==T){const f=sel===T;T=n;if(f){sel=n;vm=month(n)}draw()}},30000);
+for(const x of['s1','s2','r1','r2'])$(x).max=key(T);
+
+
+
+(async()=>{dl={save:async({filename,data})=>{const f=new File([data],filename,{type:'text/csv'});
+  if(navigator.canShare?.({files:[f]})&&/iPhone|iPad|Android/.test(navigator.userAgent)){await navigator.share({files:[f]});return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}};$('csv').hidden=false;
+ navigator.serviceWorker?.register('sw.js').catch(()=>{});
+ try{load();writeL(readL());col=local;ready=true;say('');draw()}
+ catch(e){say('Dieses Gerät lässt hier kein Speichern zu. Neue Einträge sind deshalb nicht möglich.')}
+ try{navigator.storage?.persist?.()?.catch?.(()=>{})}catch(e){}})();
+addEventListener('storage',e=>{if(e.key===KEY&&ready&&!busy){try{load();draw()}catch(x){}}});
+}</script></body></html>
