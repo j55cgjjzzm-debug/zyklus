@@ -60,6 +60,7 @@ details{border-top:1.5px solid var(--line)}summary{cursor:pointer;padding:14px 0
 #day{border-radius:18px;overflow:hidden;background:var(--pane);scroll-margin-top:12px}
 #dh{background:var(--c);color:var(--on);padding:20px}#dh p{margin-top:6px}#dh h2{margin-top:2px}
 .tip{padding:18px 20px;border-bottom:1.5px solid var(--line)}.tip ul{margin:8px 0;padding:0;list-style:none}.tip li{padding:8px 0;border-top:1px solid var(--line)}.tip li b{display:block}.tip dl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 10px;margin:8px 0}.tip dt{font-weight:700}.tip dd{margin:0;font-weight:500}
+.bk{background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:15px}.bk p{margin:4px 0 0}
 .ev{font-size:14px;color:var(--soft);margin-top:6px}
 #log{padding:20px;border-bottom:1.5px solid var(--line)}#log .ask{margin:0}.opts{display:flex;flex-wrap:wrap;gap:8px}
 .chk{list-style:none;margin:16px 0 0;padding:0}.chk li{padding:14px 0;border-top:1.5px solid var(--line)}.chk b{display:block}.chk button{margin-top:8px}
@@ -115,7 +116,7 @@ details{border-top:1.5px solid var(--line)}summary{cursor:pointer;padding:14px 0
 </main>
 
 <section id="stat" class="band" hidden><div class="cols">
- <div><h2>Deine Zyklen</h2><div class="big" id="big"></div><div id="cyc"></div></div>
+ <div><h2>Deine Zyklen</h2><div class="big" id="big"></div><div id="cyc"></div><p class="soft" style="margin-top:14px">Üblich sind Zyklen von 24 bis 38 Tagen (Weltverband für Gynäkologie). Das Buch von Jessica Roch nennt 21 bis 35 Tage. Die Prüfung nutzt 24 bis 38.</p></div>
  <div><h2>Prüfung und Handlungsfelder</h2><ul class="chk" id="chk"></ul></div>
 </div></section>
 
@@ -136,6 +137,7 @@ details{border-top:1.5px solid var(--line)}summary{cursor:pointer;padding:14px 0
   <p style="margin-top:10px"><strong>Dagegen spricht:</strong> Zwei Schweizer Studien fanden beim Ausdauertraining keinen Vorteil, eine norwegische keine Leistungsunterschiede. In Schweden schwankte die Stimmung gesunder Frauen nicht messbar. Die Unterschiede sind klein und nicht bei jeder Frau gleich. Fühlst du dich anders, geht dein Gefühl vor.</p>
   <p style="margin-top:10px"><strong>Tipps für nahe Menschen:</strong> Sie stützen sich vor allem auf Interviews mit Menschen in Partnerschaften. Welche Hilfe in welcher Phase wirkt, hat keine der beiden Studien geprüft. Die Zuordnung zu den Phasen ist abgeleitet.</p>
   <p class="soft" style="margin-top:10px">Für Training und Stimmung zählen hier nur Fachartikel ab 2020 von Forschenden an europäischen Einrichtungen. Übersichtsarbeiten werten auch Studien aus anderen Ländern aus.</p>
+  <p style="margin-top:10px"><strong>„Aus dem Buch“</strong> kennzeichnet Tipps aus einem Ratgeber. Er nennt kaum Studien, und dass Essen oder Arbeiten nach Phasen wirkt, ist nicht gut belegt. Nimm mit, was dir guttut.</p>
   <details><summary>Quellen</summary>
   <h3 style="margin-top:14px">Training</h3><ul>
    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12538072/">Kissow 2025, Dänemark</a>: 49 Frauen zugelost, 25 ausgewertet. Sechs von acht Sprint-Einheiten in der Follikel- oder in der Lutealphase, ein Zyklus.</li>
@@ -162,6 +164,8 @@ details{border-top:1.5px solid var(--line)}summary{cursor:pointer;padding:14px 0
    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13066135/">Hurtová 2026, Tschechien</a>: sieben Studien zum Ruheumsatz.</li>
    <li><a href="https://www.gesundheit.gv.at/leben/ernaehrung/vitamine-mineralstoffe/spurenelemente/eisen.html">gesundheit.gv.at, Österreich</a>: 16 mg Eisen pro Tag bei Menstruation.</li>
    <li>Weltverband für Gynäkologie (FIGO): üblich sind Zyklen von 24 bis 38 Tagen und Blutungen bis 8 Tage.</li>
+  </ul><h3 style="margin-top:14px">Buch</h3><ul>
+   <li>Jessica Roch: Zyklus im Glück, Gräfe und Unzer 2022. In eigenen Worten zusammengefasst, für nahe Menschen teils abgeleitet.</li>
   </ul></details>
   <p class="soft">Hinweise ohne Quelle, etwa zu Pausen, sind Alltagsempfehlungen.</p>
  </div></div></section>
@@ -233,6 +237,14 @@ lutE:{a:'L',n:'Frühe Lutealphase',l:'Das Progesteron steigt, die Körpertempera
 lutS:{a:'P',n:'Späte Lutealphase',l:'Progesteron und Östrogen fallen ab. Schlaf und Energie sind bei vielen schlechter, Zeit für Entlastung.',sp:[['Moderate Ausdauer','30 bis 45 Minuten zügig gehen, radeln oder schwimmen'],['Krafttraining in Kurzform','Gleiche Übungen, etwa ein Drittel weniger Sätze, keine Bestleistungen'],['Yoga oder Pilates','20 bis 40 Minuten, auch an müden Tagen machbar']],sw:'Junge Teamsportlerinnen in Spanien schliefen in der Lutealphase schlechter, waren müder und verletzten sich öfter. Wärm dich länger auf. Regelmäßiger Sport über mindestens acht Wochen kann PMS lindern.',se:'mittel für Schlaf und Müdigkeit, niedrig für PMS',t:[
  ['Ernährung','Regelmäßig essen, Vollkorn, Gemüse und calciumreiche Lebensmittel','Alkohol und spätes Koffein, beides stört den Schlaf','Heißhunger ist in diesen Tagen häufig. Regelmäßige, sättigende Mahlzeiten können ihn abfangen.','Alltagsempfehlung'],
  ['Stimmung','Zeitpuffer, Schlaf, Bewegung','Konflikte und große Entscheidungen, wenn du merkst, dass du gereizt bist','Eher angespannt und gereizt, kurz vor der Blutung eher niedergeschlagen und müde. Belastet dich das stark, hol dir ärztliche Hilfe, denn PMS ist behandelbar.','mittel, Studie aus Utrecht mit 22 Frauen']]}};
+// Zusammengefasst aus Jessica Roch, Zyklus im Glück (2022): s Sport, e Ernährung, t Stimmung und Alltag, n nahe Menschen
+const BU={
+men:{j:'Winter',s:'Yin Yoga, Walken oder leichte Gymnastik. Lieber vertraute Übungen als neue Belastungen, bei starken Krämpfen ausruhen.',e:'Hirse, Buchweizen, Sesam, Spinat und Bohnen liefern Eisen, Beeren oder Zitrone helfen bei der Aufnahme. Dazu Walnüsse, Ingwer und genug Eiweiß.',t:'Wenig vornehmen und zurückblicken: Was tut gut, was kann weg? Bei der Arbeit passen Zahlen, Auswertungen und das Prüfen von Plänen.',n:'Eine Massage oder einen ruhigen Abend zu Hause anbieten'},
+fol:{j:'Frühling',s:'Intensive Intervalle, Tanzen, Hula-Hoop und Aerobic. Der Körper erholt sich jetzt schneller und verträgt mehr Einheiten.',e:'Sprossen, Sauerkraut oder Kimchi, Tempeh, Leinsamen, Nüsse und Avocado.',t:'Neues beginnen, Ideen sammeln, den Monat planen und lernen, zum Beispiel in einem Kurs.',n:'Einen Ausflug oder etwas Neues vorschlagen'},
+ovu:{j:'Sommer',s:'Schweres Krafttraining, Sprints, Kickboxen, Spinning oder Zirkeltraining, danach eine Portion Eiweiß.',e:'Brokkoli und andere Kohlsorten, Tomaten, Beeren, Quinoa und Linsen. Das Buch rät zu weniger Kalorien und Kohlenhydraten und nennt diese Tage als besten Zeitpunkt für Kaffee und Wein, wenn man nicht darauf verzichten will.',ew:'Bei harten Einheiten brauchst du trotzdem genug Kohlenhydrate. Dass Alkohol jetzt besser verträglich ist, belegt das Buch nicht.',t:'Vorträge, Verhandlungen, Verabredungen und Feiern. Das Reden fällt jetzt leicht.',n:'Zusammen ausgehen, tanzen oder Freunde treffen'},
+lutE:{j:'Früher Herbst',s:'Weniger Intensität, dafür längere Einheiten: leichte Gewichte, Schwimmen, Walken und Pilates. Harte Einheiten würden jetzt eher Muskeln abbauen.',sw:'Die Studien oben sprechen dagegen: Muskelkater und Kraftverlust waren in der mittleren Lutealphase am kleinsten.',e:'Kürbis, Süßkartoffeln, Kichererbsen und Hafer, zu jeder Mahlzeit Eiweiß. Das Buch nennt einen Mehrverbrauch von bis zu 280 kcal am Tag.',ew:'Die Studien oben fanden weniger, etwa 30 bis 120 kcal.',t:'Angefangenes abschließen, konzentriert an einer Sache arbeiten, Texte und Verträge prüfen.',n:'Zusammen kochen oder es sich zu Hause schön machen'},
+lutS:{j:'Später Herbst',s:'Ruhiges Yoga, Pilates, Walken, Schwimmen und leichte Gewichte. Der Körper braucht jetzt mehr Erholung.',e:'Kartoffeln, Vollkorn und Cashews, dazu Birnen und Trockenobst für die Verdauung. Fenchel- oder Pfefferminztee bei Blähungen. Wenig Zucker, Kaffee und Alkohol.',t:'Zeit für sich, feste Schlafzeit und zwei Stunden vorher kein Handy. Atemübung: 4 Takte ein, 7 halten, 8 aus.',n:'Zeit für Rückzug lassen und ihn nicht persönlich nehmen'}};
+const buch=(t,w,h='Aus dem Buch')=>`<div class="bk"><b>${h}</b><p>${t}</p>${w?`<p><strong>Abweichung:</strong> ${w}</p>`:''}</div>`;
 // Für nahe Menschen: Hilft, Stört, Hintergrund, Beleglage
 const NAH={
 men:['Fragen, was gerade guttut. Wärmflasche bringen, einkaufen oder den Haushalt übernehmen','Genervt reagieren, zu Sex drängen oder ungefragt Ruhe verordnen','In Interviews half es, wenn jemand zuhörte und mit anpackte, etwa Tampons nachkaufte. Ungefragte Ratschläge empfanden manche als bevormundend.','niedrig bis mittel, Interviews mit 27 Personen in Österreich'],
@@ -312,15 +324,15 @@ function asks(){for(const g of document.querySelectorAll('[data-ask]')){const n=
  g.querySelector('[data-v="3"]').setAttribute('aria-pressed',yes(e));g.querySelector('[data-v="0"]').setAttribute('aria-pressed',e.flow===0);
  g.querySelector('small').textContent=e.flow===null&&i.ph==='men'?'Noch offen, ich gehe von Ja aus.':''}}
 let shown='';
-const nah=k=>{const t=NAH[k];return `<section class="tip" id="nah"><h3>Für nahe Menschen</h3><dl><dt>Hilft</dt><dd>${t[0]}</dd><dt>Stört</dt><dd>${t[1]}</dd></dl><p>${t[2]}</p><p class="ev">Beleglage: ${t[3]}</p><button type="button" data-copy="${k}" style="margin-top:12px">Tipps kopieren</button><p class="ev">Kopiert werden nur Phase und Tipps, keine Daten aus deinem Kalender.</p></section>`};
-async function copy(b){const k=b.dataset.copy,t=NAH[k],x=`${PH[k].n}\nHilft: ${t[0]}.\nStört: ${t[1]}.\nJeder Mensch erlebt das anders. Im Zweifel einfach fragen.`;let ok=false;
+const nah=k=>{const t=NAH[k];return `<section class="tip" id="nah"><h3>Für nahe Menschen</h3><dl><dt>Hilft</dt><dd>${t[0]}</dd><dt>Stört</dt><dd>${t[1]}</dd></dl><p>${t[2]}</p><p class="ev">Beleglage: ${t[3]}</p>${buch(BU[k].n+'.','','Idee nach dem Buch')}<button type="button" data-copy="${k}" style="margin-top:12px">Tipps kopieren</button><p class="ev">Kopiert werden nur Phase und Tipps, keine Daten aus deinem Kalender.</p></section>`};
+async function copy(b){const k=b.dataset.copy,t=NAH[k],x=`${PH[k].n}\nHilft: ${t[0]}.\nStört: ${t[1]}.\nIdee: ${BU[k].n}.\nJeder Mensch erlebt das anders. Im Zweifel einfach fragen.`;let ok=false;
  try{await navigator.clipboard.writeText(x);ok=true}catch(e){const a=document.createElement('textarea');a.value=x;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove();b.focus({preventScroll:true})}
  b.textContent=ok?'Kopiert':'Kopieren klappt hier nicht';setTimeout(()=>b.textContent='Tipps kopieren',4000)}
 $('tips').onclick=x=>{const b=x.target.closest('[data-copy]');if(b)copy(b)};
 function day(){const i=M.info(sel),h=head(i);$('day').className='p-'+(i.ph||'non');
  $('dd').textContent=(sel===T?'Heute, ':'')+fmt(sel,long)+(i.day?`, Zyklustag ${i.day}`:'')+(sel>T&&i.ph?' (Prognose)':'');
  $('dt').textContent=h[0];$('dl').textContent=sel===T?'':h[1];$('dl').hidden=sel===T;
- if(shown!==i.ph+''){shown=i.ph+'';const p=PH[i.ph];$('tips').innerHTML=p?`<section class="tip"><h3>Sport</h3><ul>${p.sp.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ul><p>${p.sw}</p><p class="ev">Beleglage: ${p.se}</p></section>`+p.t.map(t=>`<section class="tip"><h3>${t[0]}</h3><dl><dt>Mehr</dt><dd>${t[1]}</dd><dt>Weniger</dt><dd>${t[2]}</dd></dl><p>${t[3]}</p><p class="ev">Beleglage: ${t[4]}</p></section>`).join('')+nah(i.ph):''}
+ if(shown!==i.ph+''){shown=i.ph+'';const p=PH[i.ph];$('tips').innerHTML=p?`<section class="tip"><h3>Sport</h3><ul>${p.sp.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ul><p>${p.sw}</p><p class="ev">Beleglage: ${p.se}</p>${buch(BU[i.ph].s,BU[i.ph].sw)}</section>`+p.t.map(t=>`<section class="tip"><h3>${t[0]}</h3><dl><dt>Mehr</dt><dd>${t[1]}</dd><dt>Weniger</dt><dd>${t[2]}</dd></dl><p>${t[3]}</p><p class="ev">Beleglage: ${t[4]}</p>${t[0]==='Ernährung'?buch(BU[i.ph].e,BU[i.ph].ew):buch(`Innere Jahreszeit: ${BU[i.ph].j}. ${BU[i.ph].t}`)}</section>`).join('')+nah(i.ph):''}
  $('log').hidden=sel>=T}
 function stats(){
  $('big').innerHTML=`<div><b>${M.L} Tage</b>${M.ok.length?'typische Zykluslänge':'Zykluslänge (deine Angabe)'}</div><div><b>${M.D} Tage</b>Dauer der Periode</div>${M.last&&!set.horm&&M.over<=14?`<div><b>${M.over>0?'überfällig':fmt(M.exp,short)}</b>nächste Blutung</div>`:''}`;
